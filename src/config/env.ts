@@ -11,4 +11,6 @@ export const env = {
     password: optional('ADMIN_PASSWORD', 'admin123'),
   },
   leaveType: optional('LEAVE_TYPE', 'CAN - Vacation'),
+  // Set to "chrome" to use the installed Google Chrome instead of bundled Chromium
+  browserChannel: optional('BROWSER_CHANNEL'),
 };
