@@ -29,8 +29,7 @@ export class LeaveListPage extends BasePage {
 
   async searchByEmployee(displayName: string): Promise<void> {
     this.log.info(`Searching leave requests for "${displayName}"`);
-    const [firstName] = displayName.split(' ');
-    await this.employeeNameInput.pressSequentially(firstName, { delay: 100 });
+    await this.employeeNameInput.pressSequentially(displayName, { delay: 100 });
     await this.page.locator('.oxd-autocomplete-option').filter({ hasText: nameMatcher(displayName) }).first().click();
     await this.searchButton.click();
   }

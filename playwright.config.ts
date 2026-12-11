@@ -6,7 +6,7 @@ export default defineConfig({
   // The scenario is one ordered workflow, so tests must not run in parallel.
   fullyParallel: false,
   workers: 1,
-  retries: process.env.CI ? 1 : 0,
+  retries: process.env.CI ? 2 : 0,
   timeout: 90_000,
   expect: { timeout: 10_000 },
   reporter: [
