@@ -6,6 +6,7 @@ import { ApplyLeavePage } from '../src/pages/ApplyLeavePage';
 import { DashboardPage } from '../src/pages/DashboardPage';
 import { LeaveListPage } from '../src/pages/LeaveListPage';
 import { LoginPage } from '../src/pages/LoginPage';
+import { MyLeavePage } from '../src/pages/MyLeavePage';
 import { TopBar } from '../src/pages/components/TopBar';
 import { formatForOrangeHrm, pickFutureWorkingDay } from '../src/utils/workCalendar';
 
@@ -19,6 +20,7 @@ test.describe('Leave approval workflow', () => {
     const topBar = new TopBar(page);
     const applyLeavePage = new ApplyLeavePage(page);
     const leaveListPage = new LeaveListPage(page);
+    const myLeavePage = new MyLeavePage(page);
 
     let requestUnderTest: LeaveRequest;
 
@@ -59,5 +61,19 @@ test.describe('Leave approval workflow', () => {
       await leaveListPage.includeStatus(APPROVED_FUTURE_LEAVE_STATUS);
       await leaveListPage.expectStatus(requestUnderTest, employee.displayName, APPROVED_FUTURE_LEAVE_STATUS);
     });
+
+          await topBar.logout();
+          await loginPage.expectLoaded();
+
+          await test.step('Employee sees the same approved status after re-login', async () => {
+            await loginPage.login(employee.username, employee.password);
+            await dashboardPage.expectLoaded();
+
+            await myLeavePage.open();
+            await myLeavePage.includeStatus(APPROVED_FUTURE_LEAVE_STATUS);
+
+            // Validation 3: the employee sees the same status the manager set
+            await myLeavePage.expectStatus(requestUnderTest, APPROVED_FUTURE_LEAVE_STATUS);
+          });
   });
 });
