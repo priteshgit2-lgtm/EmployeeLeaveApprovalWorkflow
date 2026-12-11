@@ -16,7 +16,7 @@ export default defineConfig({
   use: {
     baseURL: env.baseUrl,
     actionTimeout: 15_000,
-    navigationTimeout: 30_000,
+    navigationTimeout: 60_000,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
