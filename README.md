@@ -31,6 +31,11 @@ npm run typecheck
 ```
 Logs are written to `logs/execution.log`; failures keep a trace, screenshot and video in `test-results/`.
 
+## Continuous integration
+`.github/workflows/playwright.yml` runs on every push and pull request to `main`, and can be started manually from the Actions tab.
+It installs dependencies, type-checks, runs the suite on Ubuntu with Chromium, and uploads the HTML report
+(always) plus logs, traces and videos (on failure) as build artifacts. CI retries a failed test once to absorb demo-site flakiness.
+
 ## Structure
 ```
 src/api        EmployeeProvisioner – creates an isolated employee via the admin API
