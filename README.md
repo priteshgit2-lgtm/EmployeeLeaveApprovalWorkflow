@@ -25,6 +25,7 @@ copy .env.example .env   # optional: defaults work for the public demo
 ```bash
 npm test             # headless
 npm run test:headed  # watch the browser
+npm run test:chrome  # run in installed Google Chrome
 npm run report       # open the HTML report
 npm run typecheck
 ```

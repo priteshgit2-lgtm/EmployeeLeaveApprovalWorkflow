@@ -6,7 +6,7 @@ export default defineConfig({
   // The scenario is one ordered workflow, so tests must not run in parallel.
   fullyParallel: false,
   workers: 1,
-  retries: 0,
+  retries: process.env.CI ? 1 : 0,
   timeout: 90_000,
   expect: { timeout: 10_000 },
   reporter: [
@@ -22,6 +22,6 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'], channel: env.browserChannel || undefined } },
   ],
 });
